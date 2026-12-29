@@ -30,6 +30,14 @@ Automated run, no taps:
 xcrun devicectl device process launch --console --terminate-existing --timeout 900 --device <UDID> com.sijan.lab.dopamine24b119 --lab-auto-jailbreak
 ```
 
+Safe exploit support dry log (does not load or initialize any exploit and does not start a jailbreak):
+
+```sh
+xcrun devicectl device process launch --console --terminate-existing --device <UDID> com.sijan.lab.dopamine24b119 --lab-dry-log
+```
+
+The log lists supported and selected exploit entries for the current device/build. It checks app metadata only; it does not run exploit compatibility probes.
+
 Other switches: `--lab-pre-reboot-exec '<sh command>'` runs a root command during the jailbreak, before the userspace reboot. `--lab-root-exec '<sh command>'` runs one on an already jailbroken phone. Environment `LAB_FORCE_BYPASS_TIMEOUT=1` makes the bypass give up at once, to test the failure path.
 
 ## What differs from upstream
