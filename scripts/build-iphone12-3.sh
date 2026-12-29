@@ -19,7 +19,18 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 BUNDLE_ID=${BUNDLE_ID:-com.sijan.lab.dopamine24b119}
 export THEOS BUILD_STANDALONE=0 NIGHTLY=0
 
-command -v trustcache >/dev/null || { echo "trustcache is not on PATH" >&2; exit 1; }
+TRUSTCACHE=$(command -v trustcache 2>/dev/null || true)
+[ -n "$TRUSTCACHE" ] || {
+	echo "trustcache is not on PATH; build CRKatri/trustcache and add its binary to PATH" >&2
+	exit 1
+}
+# `command -v` also accepts broken placeholders (for example, a downloaded file
+# containing only `Not Found`). Check the actual tool before compiling everything.
+if ! "$TRUSTCACHE" -v >/dev/null 2>&1; then
+	echo "trustcache at $TRUSTCACHE is not a working CRKatri trustcache executable." >&2
+	echo "Build it from https://github.com/CRKatri/trustcache and put the resulting binary on PATH." >&2
+	exit 1
+fi
 for f in bootstrap_1800.tar.zst bootstrap_1900.tar.zst; do
 	[ -f "$ROOT/Application/Dopamine/Resources/$f" ] || {
 		echo "missing Application/Dopamine/Resources/$f (Procursus bootstrap)" >&2; exit 1; }

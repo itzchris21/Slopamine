@@ -1,0 +1,23 @@
+workflows:
+  ios27-iphone12-3:
+    name: iOS 27 iPhone12,3 unsigned build
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      xcode: 27.2
+    triggering:
+      events:
+        - push
+        - pull_request
+      branch_patterns:
+        - pattern: '*'
+          include: true
+          source: true
+    scripts:
+      - name: Build Dopamine and BaseBin
+        script: scripts/codemagic-build.sh
+    artifacts:
+      - Application/Dopamine.ipa
+      - Application/Dopamine.tipa
+      - BaseBin/basebin.tar
+      - BaseBin/basebin.tc
