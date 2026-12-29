@@ -29,7 +29,8 @@ make -C "$TRUSTCACHE_SRC" OPENSSL=1 \
 	CFLAGS="-I$OPENSSL_PREFIX/include -DOPENSSL" \
 	LDFLAGS="-L$OPENSSL_PREFIX/lib"
 export PATH="$TRUSTCACHE_SRC:$PATH"
-trustcache -v
+# CRKatri/trustcache prints its version for -v but currently returns 1 here.
+trustcache -v || [ "$?" -eq 1 ]
 
 (cd "$ROOT/Application/Dopamine/Resources" && ./download_bootstraps.sh)
 make -j"$(sysctl -n hw.logicalcpu)" all
