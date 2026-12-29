@@ -1,0 +1,63 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main, claude/*]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      nightly:
+        description: 'Nightly build (includes commit hash)'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+
+      - name: Install dependencies
+        run: |
+          brew install ldid dpkg libarchive
+          # Install trustcache
+          curl -L https://github.com/CRKatri/trustcache/releases/download/v2.0/trustcache_macos -o /usr/local/bin/trustcache
+          chmod +x /usr/local/bin/trustcache
+
+      - name: Install Theos
+        run: |
+          export THEOS=$HOME/theos
+          git clone --recursive https://github.com/theos/theos.git $THEOS
+          echo "THEOS=$THEOS" >> $GITHUB_ENV
+
+      - name: Build BaseBin
+        run: make -C BaseBin
+        env:
+          THEOS: ${{ env.THEOS }}
+
+      - name: Build Packages
+        run: make -C Packages
+
+      - name: Build Application
+        run: |
+          if [ "${{ inputs.nightly }}" = "true" ]; then
+            make -C Application NIGHTLY=1 COMMIT_HASH=$(git rev-parse HEAD)
+          else
+            make -C Application
+          fi
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Slopamine
+          path: |
+            Application/Dopamine.ipa
+            Application/Dopamine.tipa
