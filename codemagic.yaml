@@ -1,12 +1,10 @@
 workflows:
   build-ipa:
     name: Build Slopamine IPA
-    max_build_duration: 60
+    max_build_duration: 120
     instance_type: mac_mini_m2
     environment:
-      xcode: latest
-      vars:
-        THEOS: /Users/builder/theos
+      xcode: 27.2
     triggering:
       events:
         - push
@@ -17,43 +15,10 @@ workflows:
         - pattern: claude/*
           include: true
     scripts:
-      - name: Checkout submodules
-        script: git submodule update --init --recursive
-
-      - name: Install dependencies
-        script: |
-          brew install ldid dpkg libarchive
-          mkdir -p "$HOME/.local/bin"
-          case "$(uname -m)" in
-            arm64) TC_ASSET=trustcache_macos_arm64 ;;
-            x86_64) TC_ASSET=trustcache_macos_x86_64 ;;
-            *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
-          esac
-          curl -fL --retry 3 "https://github.com/CRKatri/trustcache/releases/download/v2.0/$TC_ASSET" -o "$HOME/.local/bin/trustcache"
-          chmod +x "$HOME/.local/bin/trustcache"
-          codesign --force --sign - "$HOME/.local/bin/trustcache" >/dev/null 2>&1 || true
-          echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$CM_ENV"
-          export PATH="$HOME/.local/bin:$PATH"
-          trustcache 2>&1 | head -5 || true
-
-      - name: Install Theos
-        script: |
-          git clone --recursive https://github.com/theos/theos.git $HOME/theos
-          echo "export THEOS=$HOME/theos" >> $CM_ENV
-
-      - name: Build BaseBin
-        script: |
-          export THEOS=$HOME/theos
-          export BUILD_STANDALONE=0
-          export PATH="$HOME/.local/bin:$PATH"
-          make -C BaseBin
-
-      - name: Build Packages
-        script: make -C Packages
-
-      - name: Build Application
-        script: make -C Application
-
+      - name: Build Dopamine and BaseBin
+        script: scripts/codemagic-build.sh
     artifacts:
       - Application/Dopamine.ipa
       - Application/Dopamine.tipa
+      - BaseBin/basebin.tar
+      - BaseBin/basebin.tc

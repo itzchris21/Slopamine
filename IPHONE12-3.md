@@ -12,7 +12,7 @@ THEOS=/path/to/theos IDENTITY=<codesign identity> PROFILE=/path/embedded.mobilep
 TEAM=<team id> scripts/build-iphone12-3.sh
 ```
 
-Needs Xcode with the iOS 27 SDK, Theos, `ldid`, `dpkg-deb`, the `trustcache` tool on `PATH`, and the two Procursus bootstrap archives in `Application/Dopamine/Resources/` (`bootstrap_1800.tar.zst`, `bootstrap_1900.tar.zst`). Output is `release/Dopamine.app`.
+Needs Xcode with the iOS 27 SDK, Theos, `ldid`, `dpkg-deb`, the CRKatri `trustcache` tool on `PATH`, and the two Procursus bootstrap archives in `Application/Dopamine/Resources/` (`bootstrap_1800.tar.zst`, `bootstrap_1900.tar.zst`). Build the tool from [CRKatri/trustcache](https://github.com/CRKatri/trustcache), then put its compiled `trustcache` executable on `PATH`. The build script checks that it runs before starting the long build. Output is `release/Dopamine.app`.
 
 ## Install and run
 
