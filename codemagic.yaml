@@ -5,6 +5,8 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       xcode: latest
+      vars:
+        THEOS: /Users/builder/theos
     triggering:
       events:
         - push
@@ -30,7 +32,9 @@ workflows:
           echo "export THEOS=$HOME/theos" >> $CM_ENV
 
       - name: Build BaseBin
-        script: make -C BaseBin
+        script: |
+          export THEOS=$HOME/theos
+          make -C BaseBin
 
       - name: Build Packages
         script: make -C Packages
