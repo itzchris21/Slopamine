@@ -6,8 +6,8 @@ cd "$ROOT"
 
 SDK_VERSION="$(xcrun --sdk iphoneos --show-sdk-version)"
 case "$SDK_VERSION" in
-	27.0*) ;;
-	*) echo "Expected an iOS 27.0 SDK for this workflow, found $SDK_VERSION" >&2; exit 1 ;;
+	27.*) ;;
+	*) echo "Expected an iOS 27 SDK for this workflow, found $SDK_VERSION" >&2; exit 1 ;;
 esac
 
 export THEOS="$CM_BUILD_DIR/.theos"
@@ -28,7 +28,7 @@ make -C "$TRUSTCACHE_SRC" OPENSSL=1
 export PATH="$TRUSTCACHE_SRC:$PATH"
 trustcache -v
 
-"$ROOT/Application/Dopamine/Resources/download_bootstraps.sh"
+(cd "$ROOT/Application/Dopamine/Resources" && ./download_bootstraps.sh)
 make -j"$(sysctl -n hw.logicalcpu)" all
 
 test -s Application/Dopamine.ipa

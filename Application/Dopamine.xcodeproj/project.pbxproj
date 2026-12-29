@@ -260,9 +260,7 @@
 		7E0000000000000000000052 /* krw.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000011 /* krw.m */; };
 		7E0000000000000000000053 /* krw_api.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000014 /* krw_api.m */; };
 		7E0000000000000000000054 /* hwx_layout.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000015 /* hwx_layout.m */; };
-		7E0000000000000000000055 /* target_profile.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000017 /* target_profile.m */; };
 		7E0000000000000000000056 /* transport.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000019 /* transport.m */; };
-		7E0000000000000000000057 /* libkrw_conformance.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E000000000000000000001B /* libkrw_conformance.m */; };
 		7E0000000000000000000058 /* kaslr_slide.c in Sources */ = {isa = PBXBuildFile; fileRef = 7E000000000000000000001D /* kaslr_slide.c */; };
 		7E0000000000000000000059 /* leak.c in Sources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000020 /* leak.c */; };
 		7E000000000000000000005A /* appledb.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000022 /* appledb.m */; };
@@ -754,12 +752,8 @@
 		7E0000000000000000000014 /* krw_api.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "krw/krw_api.m"; sourceTree = "<group>"; };
 		7E0000000000000000000015 /* hwx_layout.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "krw/hwx_layout.m"; sourceTree = "<group>"; };
 		7E0000000000000000000016 /* hwx_layout.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "krw/hwx_layout.h"; sourceTree = "<group>"; };
-		7E0000000000000000000017 /* target_profile.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "krw/target_profile.m"; sourceTree = "<group>"; };
-		7E0000000000000000000018 /* target_profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "krw/target_profile.h"; sourceTree = "<group>"; };
 		7E0000000000000000000019 /* transport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "krw/transport.m"; sourceTree = "<group>"; };
 		7E000000000000000000001A /* transport.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "krw/transport.h"; sourceTree = "<group>"; };
-		7E000000000000000000001B /* libkrw_conformance.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "krw/libkrw_conformance.m"; sourceTree = "<group>"; };
-		7E000000000000000000001C /* libkrw_conformance.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "krw/libkrw_conformance.h"; sourceTree = "<group>"; };
 		7E000000000000000000001D /* kaslr_slide.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "kaslr/kaslr_slide.c"; sourceTree = "<group>"; };
 		7E000000000000000000001E /* kaslr_slide.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "kaslr/kaslr_slide.h"; sourceTree = "<group>"; };
 		7E000000000000000000001F /* kaslr_log.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "kaslr/kaslr_log.h"; sourceTree = "<group>"; };
@@ -1579,12 +1573,8 @@
 				7E0000000000000000000014 /* krw_api.m */,
 				7E0000000000000000000015 /* hwx_layout.m */,
 				7E0000000000000000000016 /* hwx_layout.h */,
-				7E0000000000000000000017 /* target_profile.m */,
-				7E0000000000000000000018 /* target_profile.h */,
 				7E0000000000000000000019 /* transport.m */,
 				7E000000000000000000001A /* transport.h */,
-				7E000000000000000000001B /* libkrw_conformance.m */,
-				7E000000000000000000001C /* libkrw_conformance.h */,
 				7E000000000000000000001D /* kaslr_slide.c */,
 				7E000000000000000000001E /* kaslr_slide.h */,
 				7E000000000000000000001F /* kaslr_log.h */,
@@ -2580,9 +2570,7 @@
 				7E0000000000000000000052 /* krw.m in Sources */,
 				7E0000000000000000000053 /* krw_api.m in Sources */,
 				7E0000000000000000000054 /* hwx_layout.m in Sources */,
-				7E0000000000000000000055 /* target_profile.m in Sources */,
 				7E0000000000000000000056 /* transport.m in Sources */,
-				7E0000000000000000000057 /* libkrw_conformance.m in Sources */,
 				7E0000000000000000000058 /* kaslr_slide.c in Sources */,
 				7E0000000000000000000059 /* leak.c in Sources */,
 				7E000000000000000000005A /* appledb.m in Sources */,

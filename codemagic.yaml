@@ -4,7 +4,7 @@ workflows:
     max_build_duration: 120
     instance_type: mac_mini_m2
     environment:
-      # Xcode 27.1 includes the iOS 27.0 SDK/runtime on Codemagic.
+      # Keep the CI compiler on the iOS 27 generation used by Terminus.
       xcode: 27.1
     triggering:
       events:
