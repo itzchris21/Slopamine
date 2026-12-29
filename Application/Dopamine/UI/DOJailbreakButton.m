@@ -11,6 +11,13 @@
 #import "DOGlobalAppearance.h"
 #import "DOThemeManager.h"
 
+@interface DOJailbreakButton ()
+
+@property (nonatomic, retain) UILabel *statusTitleLabel;
+@property (nonatomic, retain) DODoubleHelixIndicator *statusIndicator;
+
+@end
+
 @implementation DOJailbreakButton
 
 - (instancetype)initWithAction:(UIAction *)actions
@@ -118,6 +125,8 @@
     self.pkgManagerPickerView = [[DOPkgManagerPickerView alloc] initWithCallback:^(BOOL success) {
         [self.pkgManagerPickerView removeFromSuperview];
         self.logView.hidden = NO;
+        self.statusTitleLabel.text = DOLocalizedString(@"Status_Title_Jailbreaking");
+        self.statusIndicator.hidden = NO;
         [self unlockMutex];
     }];
 
@@ -144,33 +153,36 @@
 {
     UIWindow *window = [[UIApplication sharedApplication] keyWindow];
 
-    UILabel *titleLabel = [[UILabel alloc] init];
-    titleLabel.translatesAutoresizingMaskIntoConstraints = NO;
-    titleLabel.text = DOLocalizedString(@"Status_Title_Jailbreaking");
-    titleLabel.textColor = [UIColor whiteColor];
-    titleLabel.font = [UIFont systemFontOfSize:18 weight:UIFontWeightRegular];
-    titleLabel.textAlignment = NSTextAlignmentCenter;
-    titleLabel.alpha = 0.0;
-    [self addSubview:titleLabel];
+    BOOL selectingPackageManagers = [[DOUIManager sharedInstance] enabledPackageManagerKeys].count == 0;
+
+    self.statusTitleLabel = [[UILabel alloc] init];
+    self.statusTitleLabel.translatesAutoresizingMaskIntoConstraints = NO;
+    self.statusTitleLabel.text = DOLocalizedString(selectingPackageManagers ? @"Status_Title_Select_Package_Managers" : @"Status_Title_Jailbreaking");
+    self.statusTitleLabel.textColor = [UIColor whiteColor];
+    self.statusTitleLabel.font = [UIFont systemFontOfSize:18 weight:UIFontWeightRegular];
+    self.statusTitleLabel.textAlignment = NSTextAlignmentCenter;
+    self.statusTitleLabel.alpha = 0.0;
+    [self addSubview:self.statusTitleLabel];
 
     [NSLayoutConstraint activateConstraints:@[
-        [titleLabel.centerXAnchor constraintEqualToAnchor:window.centerXAnchor constant:20],
-        [titleLabel.topAnchor constraintEqualToAnchor:self.topAnchor constant:20],
+        [self.statusTitleLabel.centerXAnchor constraintEqualToAnchor:window.centerXAnchor constant:20],
+        [self.statusTitleLabel.topAnchor constraintEqualToAnchor:self.topAnchor constant:20],
     ]];
 
     [UIView animateWithDuration:0.2 animations:^{
-        titleLabel.alpha = 1.0;
+        self.statusTitleLabel.alpha = 1.0;
     }];
 
-    DODoubleHelixIndicator *indicator = [[DODoubleHelixIndicator alloc] init];
-    [self addSubview:indicator];
-    indicator.translatesAutoresizingMaskIntoConstraints = NO;
+    self.statusIndicator = [[DODoubleHelixIndicator alloc] init];
+    self.statusIndicator.hidden = selectingPackageManagers;
+    [self addSubview:self.statusIndicator];
+    self.statusIndicator.translatesAutoresizingMaskIntoConstraints = NO;
 
     [NSLayoutConstraint activateConstraints:@[
-        [indicator.trailingAnchor constraintEqualToAnchor:titleLabel.leadingAnchor constant:-10],
-        [indicator.centerYAnchor constraintEqualToAnchor:titleLabel.centerYAnchor],
-        [indicator.widthAnchor constraintEqualToConstant:30],
-        [indicator.heightAnchor constraintEqualToConstant:12],
+        [self.statusIndicator.trailingAnchor constraintEqualToAnchor:self.statusTitleLabel.leadingAnchor constant:-10],
+        [self.statusIndicator.centerYAnchor constraintEqualToAnchor:self.statusTitleLabel.centerYAnchor],
+        [self.statusIndicator.widthAnchor constraintEqualToConstant:30],
+        [self.statusIndicator.heightAnchor constraintEqualToConstant:12],
     ]];
 }
 
