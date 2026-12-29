@@ -249,7 +249,7 @@ extern char **environ;
     
     if ([self isArm64e]) {
         if (cpuFamily == CPUFAMILY_ARM_VORTEX_TEMPEST) {
-            return @"iOS 15.0 - 18.7.1, 26.0 - 26.0.1 (A12, PPL)";
+            return @"iOS 15.0 - 18.7.1, 26.0 - 26.0.1, 27.0 (A12, PPL)";
         }
         else if (cpuFamily == CPUFAMILY_ARM_LIGHTNING_THUNDER) {
             return @"iOS 15.0 - 18.7.1, 26.0 - 26.0.1, 27.0 - 27.2.1 (A13, PPL)";
