@@ -24,7 +24,10 @@ fi
 TRUSTCACHE_SRC="$CM_BUILD_DIR/.codemagic/trustcache"
 mkdir -p "$(dirname "$TRUSTCACHE_SRC")"
 git clone --depth 1 https://github.com/CRKatri/trustcache.git "$TRUSTCACHE_SRC"
-make -C "$TRUSTCACHE_SRC" OPENSSL=1
+OPENSSL_PREFIX="$(brew --prefix openssl@4)"
+make -C "$TRUSTCACHE_SRC" OPENSSL=1 \
+	CFLAGS="-I$OPENSSL_PREFIX/include -DOPENSSL" \
+	LDFLAGS="-L$OPENSSL_PREFIX/lib"
 export PATH="$TRUSTCACHE_SRC:$PATH"
 trustcache -v
 
