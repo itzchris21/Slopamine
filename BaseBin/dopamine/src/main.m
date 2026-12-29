@@ -77,7 +77,7 @@ void init_libjailbreak(void)
 	}
 	usleep(1000);
 
-#if BUILD_STANDALONE
+#if defined(BUILD_STANDALONE) && BUILD_STANDALONE
 	signal_krw_done();
 #endif
 

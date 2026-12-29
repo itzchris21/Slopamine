@@ -7,6 +7,12 @@
 #choma:
 #	$(MAKE) -C ChOma TARGET=ios DISABLE_SIGNING=1 DYLIB_LDFLAGS="-install_name @loader_path/libchoma.dylib" $@
 
+# Default to non-standalone when invoked directly (e.g. from CI), since the
+# top-level Makefile is bypassed by `make -C BaseBin`.
+ifeq ($(strip $(BUILD_STANDALONE)),)
+export BUILD_STANDALONE = 0
+endif
+
 all: basebin.tar
 
 subprojects: ChOma XPF MachOMerger opainject libjailbreak systemhook forkfix launchdhook hookd boomerang jbctl idownloadd watchdoghook rootlesshooks dopamine

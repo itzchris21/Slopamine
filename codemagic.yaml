@@ -34,6 +34,7 @@ workflows:
       - name: Build BaseBin
         script: |
           export THEOS=$HOME/theos
+          export BUILD_STANDALONE=0
           make -C BaseBin
 
       - name: Build Packages
