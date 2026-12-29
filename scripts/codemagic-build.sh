@@ -4,6 +4,12 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
+SDK_VERSION="$(xcrun --sdk iphoneos --show-sdk-version)"
+case "$SDK_VERSION" in
+	27.0*) ;;
+	*) echo "Expected an iOS 27.0 SDK for this workflow, found $SDK_VERSION" >&2; exit 1 ;;
+esac
+
 export THEOS="$CM_BUILD_DIR/.theos"
 export PATH="$THEOS/bin:$PATH"
 export NIGHTLY=0 BUILD_STANDALONE=0
