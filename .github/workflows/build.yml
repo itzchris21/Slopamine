@@ -29,8 +29,16 @@ jobs:
         run: |
           brew install ldid dpkg libarchive
           # Install trustcache
-          curl -L https://github.com/CRKatri/trustcache/releases/download/v2.0/trustcache_macos -o /usr/local/bin/trustcache
-          chmod +x /usr/local/bin/trustcache
+          mkdir -p "$HOME/.local/bin"
+          case "$(uname -m)" in
+            arm64) TC_ASSET=trustcache_macos_arm64 ;;
+            x86_64) TC_ASSET=trustcache_macos_x86_64 ;;
+            *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
+          esac
+          curl -fL --retry 3 "https://github.com/CRKatri/trustcache/releases/download/v2.0/$TC_ASSET" -o "$HOME/.local/bin/trustcache"
+          chmod +x "$HOME/.local/bin/trustcache"
+          codesign --force --sign - "$HOME/.local/bin/trustcache" >/dev/null 2>&1 || true
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Install Theos
         run: |

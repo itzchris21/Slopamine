@@ -23,8 +23,18 @@ workflows:
       - name: Install dependencies
         script: |
           brew install ldid dpkg libarchive
-          curl -L https://github.com/CRKatri/trustcache/releases/download/v2.0/trustcache_macos -o /usr/local/bin/trustcache
-          chmod +x /usr/local/bin/trustcache
+          mkdir -p "$HOME/.local/bin"
+          case "$(uname -m)" in
+            arm64) TC_ASSET=trustcache_macos_arm64 ;;
+            x86_64) TC_ASSET=trustcache_macos_x86_64 ;;
+            *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
+          esac
+          curl -fL --retry 3 "https://github.com/CRKatri/trustcache/releases/download/v2.0/$TC_ASSET" -o "$HOME/.local/bin/trustcache"
+          chmod +x "$HOME/.local/bin/trustcache"
+          codesign --force --sign - "$HOME/.local/bin/trustcache" >/dev/null 2>&1 || true
+          echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$CM_ENV"
+          export PATH="$HOME/.local/bin:$PATH"
+          trustcache 2>&1 | head -5 || true
 
       - name: Install Theos
         script: |
@@ -35,6 +45,7 @@ workflows:
         script: |
           export THEOS=$HOME/theos
           export BUILD_STANDALONE=0
+          export PATH="$HOME/.local/bin:$PATH"
           make -C BaseBin
 
       - name: Build Packages
